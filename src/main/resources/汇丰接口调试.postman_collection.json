@@ -1,0 +1,168 @@
+{
+	"info": {
+		"_postman_id": "e75a5532-5aaa-4df3-b637-9f5d1aa5ee8a",
+		"name": "汇丰接口调试",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "查询列表",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"cardId\":null,\r\n    \"transactionType\":null,\r\n    \"startCreateDate\":null,\r\n    \"endCreateDate\":null\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:10002/transaction/queryByCondition?pageSize=10&pageNum=1",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "10002",
+					"path": [
+						"transaction",
+						"queryByCondition"
+					],
+					"query": [
+						{
+							"key": "pageSize",
+							"value": "10"
+						},
+						{
+							"key": "pageNum",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "查询单条信息",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "127.0.0.1:10002/transaction/queryDetail?id=1",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "10002",
+					"path": [
+						"transaction",
+						"queryDetail"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "新增交易",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"cardId\": \"cardId_bad40fa61d17test\",\r\n  \"operationAmount\": 100.10,\r\n  \"transactionType\": \"DEPOSIT\",\r\n  \"description\": \"description_b682522a0347\",\r\n  \"targetAccountType\": \"targetAccountType_a82fefceafbb\",\r\n  \"targetAccountCardId\": \"targetAccountCardId_abecc0747dae\",\r\n  \"targetAccountName\": \"targetAccountName_b0483b31ad46\",\r\n  \"targetAccountAddress\": \"targetAccountAddress_ed7c47048de0\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:10002/transaction/create",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "10002",
+					"path": [
+						"transaction",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "修改交易",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n       \"id\": 4,\r\n        \"transactionId\": \"1971380392518746112\",\r\n        \"cardId\": \"cardId_bad40fa61d17test\",\r\n        \"amount\": 300.30,\r\n        \"operationAmount\": 500,\r\n        \"transactionType\": \"DEPOSIT\",\r\n        \"description\": \"description_b682522a0347\",\r\n        \"targetAccountType\": \"targetAccountType_a82fefceafbb\",\r\n        \"targetAccountCardId\": \"targetAccountCardId_abecc0747dae\",\r\n        \"targetAccountName\": \"targetAccountName_b0483b31ad46\",\r\n        \"targetAccountAddress\": \"targetAccountAddress_ed7c47048de0\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:10002/transaction/update",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "10002",
+					"path": [
+						"transaction",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "删除接口",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "127.0.0.1:10002/transaction/delete?id=1",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "10002",
+					"path": [
+						"transaction",
+						"delete"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

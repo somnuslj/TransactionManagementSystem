@@ -18,11 +18,14 @@
 # 环境要求
     jdk17
 # 打包部署说明
-    jar包，使用jar包部署方式进行部署：java -jar {jar包名称};部署jar包后可以直接使用，没有前端页面
+    代码直接启动说明：启动前先编译一下，因为防止mapstrct对应的类没有生成会报错
+    jar包：使用jar包部署方式进行部署：java -jar {jar包名称};部署jar包后可以直接使用，没有前端页面
     服务调用地址：http://localhost:10002/
     数据库访问地址：http://localhost:10002/h2-console;JDBC URL:jdbc:h2:mem:testdb;User Name:root;Password:root
     swagger访问地址：http://localhost:10002/swagger-ui.html
 # 数据库初始化sql见文件
     schema.sql
+# 测试说明
+    resources文件件下提供了一个：汇丰接口调试.postman_collection.json 文件，是我自己本地测试的时候使用的
 
 

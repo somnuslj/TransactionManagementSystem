@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.bank.mapper.TransactionTypeConfigPOMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.bank.entity.po.TransactionTypeConfigPO">
+        <id property="id" column="id"/>
+        <result property="typeCode" column="type_code"/>
+        <result property="direction" column="direction"/>
+        <result property="description" column="description"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <!-- 可重用的查询字段 -->
+    <sql id="Base_Column_List">
+        id, type_code, direction, description, create_time
+    </sql>
+
+    <!-- 根据 typeCode 查询 -->
+    <select id="selectByTypeCode" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM transaction_type_config
+        WHERE type_code = #{typeCode}
+    </select>
+
+    <!-- 查询所有 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM transaction_type_config
+        ORDER BY type_code
+    </select>
+
+    <!-- 插入 -->
+    <insert id="insert" parameterType="com.bank.entity.po.TransactionTypeConfigPO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO transaction_type_config
+            (type_code, direction, description, create_time)
+        VALUES
+            (#{typeCode}, #{direction}, #{description}, NOW())
+    </insert>
+
+    <!-- 批量插入（使用 foreach） -->
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO transaction_type_config
+        (type_code, direction, description, create_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.typeCode}, #{item.direction}, #{item.description}, NOW())
+        </foreach>
+    </insert>
+
+    <!-- 更新 -->
+    <update id="update" parameterType="com.bank.entity.po.TransactionTypeConfigPO">
+        UPDATE transaction_type_config
+        <set>
+            <if test="direction != null">direction = #{direction},</if>
+            <if test="description != null">description = #{description}</if>
+        </set>
+        WHERE type_code = #{typeCode}
+    </update>
+
+    <!-- 删除 -->
+    <delete id="deleteByTypeCode">
+        DELETE FROM transaction_type_config
+        WHERE type_code = #{typeCode}
+    </delete>
+
+</mapper>

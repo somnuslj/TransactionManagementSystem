@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bank.mapper.TransactionPOMapper">
+    <!-- 结果映射：Java 对象与数据库字段映射 -->
+    <resultMap id="TransactionResultMap" type="com.bank.entity.po.TransactionPO">
+        <id property="id" column="id"/>
+        <result property="transactionId" column="transaction_id"/>
+        <result property="cardId" column="card_id"/>
+        <result property="amount" column="amount"/>
+        <result property="operationAmount" column="operation_amount"/>
+        <result property="transactionType" column="transaction_type"/>
+        <result property="description" column="description"/>
+        <result property="targetAccountType" column="target_account_type"/>
+        <result property="targetAccountCardId" column="target_account_card_id"/>
+        <result property="targetAccountName" column="target_account_name"/>
+        <result property="targetAccountAddress" column="target_account_address"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="deleteFlag" column="delete_flag"/>
+    </resultMap>
+
+    <!-- 可重用的列 -->
+    <sql id="columns">
+        id,
+        transaction_id,
+        card_id,
+        amount,
+        operation_amount,
+        transaction_type,
+        description,
+        target_account_type,
+        target_account_card_id,
+        target_account_name,
+        target_account_address,
+        create_time,
+        update_time,
+        delete_flag
+    </sql>
+
+    <!-- 插入一条记录 -->
+    <insert id="insert" parameterType="com.bank.entity.po.TransactionPO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO transaction (transaction_id,
+                                 card_id,
+                                 amount,
+                                 operation_amount,
+                                 transaction_type,
+                                 description,
+                                 target_account_type,
+                                 target_account_card_id,
+                                 target_account_name,
+                                 target_account_address,
+                                 create_time,
+                                 update_time,
+                                 delete_flag)
+        VALUES (#{transactionId},
+                #{cardId},
+                #{amount},
+                #{operationAmount},
+                #{transactionType},
+                #{description},
+                #{targetAccountType},
+                #{targetAccountCardId},
+                #{targetAccountName},
+                #{targetAccountAddress},
+                NOW(),
+                NOW(),
+                #{deleteFlag})
+    </insert>
+
+    <!-- 根据主键查询（包含软删除） -->
+    <select id="findById" parameterType="long" resultMap="TransactionResultMap">
+        SELECT
+        <include refid="columns"/>
+        FROM transaction
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据 transactionId 查询（唯一索引） -->
+    <select id="findByTransactionId" parameterType="string" resultMap="TransactionResultMap">
+        SELECT
+        <include refid="columns"/>
+        FROM transaction
+        WHERE transaction_id = #{transactionId}
+    </select>
+
+    <!-- 根据 cardId 查询该卡的所有交易（未删除） -->
+    <select id="findLastestByCardId" parameterType="string" resultMap="TransactionResultMap">
+        SELECT
+        <include refid="columns"/>
+        FROM transaction
+        WHERE card_id = #{cardId}
+        AND delete_flag = 0
+        ORDER BY id DESC
+        limit 1
+    </select>
+
+    <!-- 分页查询：按 cardId 和 时间范围 查询（示例） -->
+    <select id="findIdByCondition" resultType="java.lang.Long">
+        SELECT
+        id
+        FROM transaction
+        <where>
+            delete_flag = 0
+            <if test="queryAllRequest.cardId != null and queryAllRequest.cardId != ''">
+                AND card_id = #{queryAllRequest.cardId}
+            </if>
+            <if test="queryAllRequest.transactionType != null and queryAllRequest.transactionType != ''">
+                AND transaction_type = #{queryAllRequest.transactionType}
+            </if>
+            <if test="queryAllRequest.startCreateDate != null">
+                AND create_time &gt;= #{queryAllRequest.startCreateDate}
+            </if>
+            <if test="queryAllRequest.endCreateDate != null">
+                AND create_time &lt;= #{queryAllRequest.endCreateDate}
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <!-- 更新记录（不更新 delete_flag、createTime） -->
+    <update id="update" parameterType="com.bank.entity.po.TransactionPO">
+        UPDATE transaction
+        <set>
+            <if test="amount != null">
+                amount = #{amount},
+            </if>
+            <if test="operationAmount != null">
+                operation_amount = #{operationAmount},
+            </if>
+            <if test="transactionType != null and transactionType != ''">
+                transaction_type = #{transactionType},
+            </if>
+            <if test="description != null and description != ''">
+                description = #{description},
+            </if>
+            <if test="targetAccountType != null and targetAccountType != ''">
+                target_account_type = #{targetAccountType},
+            </if>
+            <if test="targetAccountCardId != null and targetAccountCardId != ''">
+                target_account_card_id = #{targetAccountCardId},
+            </if>
+            <if test="targetAccountName != null and targetAccountName != ''">
+                target_account_name = #{targetAccountName},
+            </if>
+            <if test="targetAccountAddress != null and targetAccountAddress != ''">
+                target_account_address = #{targetAccountAddress},
+            </if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+        AND delete_flag = 0
+    </update>
+
+    <!-- 软删除：标记为已删除 -->
+    <update id="softDelete" parameterType="long">
+        UPDATE transaction
+        SET delete_flag = 1,
+            update_time = NOW()
+        WHERE id = #{id}
+          AND delete_flag = 0
+    </update>
+
+    <!-- 批量软删除 -->
+    <update id="batchSoftDelete">
+        UPDATE transaction
+        SET delete_flag = 1,
+        update_time = NOW()
+        WHERE id IN
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND delete_flag = 0
+    </update>
+
+    <select id="findByIdList" resultMap="TransactionResultMap">
+        select
+        <include refid="columns"/>
+        from transaction
+        where id in
+        <foreach collection="idList" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        order by id desc
+    </select>
+</mapper>

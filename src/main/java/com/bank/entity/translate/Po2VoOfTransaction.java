@@ -1,4 +1,4 @@
-package com.bank.translate;
+package com.bank.entity.translate;
 
 import com.bank.entity.po.TransactionPO;
 import com.bank.entity.vo.TransactionVO;
